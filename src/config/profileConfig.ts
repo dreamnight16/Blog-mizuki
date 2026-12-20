@@ -2,7 +2,7 @@ import type { ProfileConfig } from "../types/config";
 
 // 个人资料配置
 export const profileConfig: ProfileConfig = {
-	avatar: "https://i.ibb.co/gMwpFW7Z/IMG-20260328-163133.jpg",
+	avatar: "assets/images/avatar.webp",
 	name: "梦夜十六",
 	bio: "Stay hungry, stay foolish",
 	typewriter: {
