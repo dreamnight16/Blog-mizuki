@@ -5,7 +5,7 @@ export const projectsSynced: Project[] = [
   {
     id: 'blog-mizuki',
     title: 'Blog-mizuki',
-    description: 'Personal blog — tech, essays, ACG events & weekly hotspot analysis. Built with Mizuki + Astro.',
+    description: 'Personal blog — tech, essays, ACG events. Built with Mizuki + Astro.',
     image: 'https://opengraph.githubassets.com/1/dreamnight16/Blog-mizuki',
     category: 'web',
     techStack: [],
