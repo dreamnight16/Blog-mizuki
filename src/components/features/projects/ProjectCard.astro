@@ -10,6 +10,7 @@ const { project, maxTechStack = 4 } = Astro.props as ProjectCardProps;
 const hasImage = !!project.image;
 const showImageArea = project.showImage !== false && hasImage;
 const hasVisitUrl = !!project.visitUrl;
+const hasReleaseUrl = !!project.releaseUrl;
 const hasSourceCode = !!project.sourceCode;
 
 const getStatusText = (status: string) => {
@@ -24,6 +25,8 @@ const getStatusText = (status: string) => {
 			return status;
 	}
 };
+
+const statusLabel = project.statusText || getStatusText(project.status);
 ---
 
 <div
@@ -62,16 +65,23 @@ const getStatusText = (status: string) => {
 	}
 
 	<div class="p-5">
-		<div class="flex items-center justify-between mb-3">
-			<h3
-				class="text-lg font-bold text-black/90 dark:text-white/90 truncate group-hover:text-[var(--primary)] transition-colors duration-200"
-			>
-				{project.title}
-			</h3>
+		<div class="flex items-start justify-between mb-3">
+			<div class="min-w-0">
+				<h3
+					class="text-lg font-bold text-black/90 dark:text-white/90 truncate group-hover:text-[var(--primary)] transition-colors duration-200"
+				>
+					{project.title}
+				</h3>
+				{project.latin && (
+					<p class="text-xs text-black/40 dark:text-white/40 truncate mt-0.5">
+						{project.latin}
+					</p>
+				)}
+			</div>
 			<span
 				class="shrink-0 ml-3 px-2 py-0.5 text-xs rounded-md bg-[var(--primary)]/10 text-[var(--primary)] font-medium"
 			>
-				{getStatusText(project.status)}
+				{statusLabel}
 			</span>
 		</div>
 
@@ -99,7 +109,7 @@ const getStatusText = (status: string) => {
 		}
 
 		{
-			(hasVisitUrl || hasSourceCode) && (
+			(hasVisitUrl || hasReleaseUrl || hasSourceCode) && (
 				<div class="flex gap-2">
 					{hasVisitUrl && (
 						<a
@@ -115,13 +125,27 @@ const getStatusText = (status: string) => {
 							{i18n(I18nKey.projectsVisit)}
 						</a>
 					)}
+					{hasReleaseUrl && (
+						<a
+							href={project.releaseUrl!}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-regular flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium"
+						>
+							<Icon
+								name="material-symbols:open-in-new"
+								class="text-base w-4 h-4"
+							/>
+							Releases
+						</a>
+					)}
 					{hasSourceCode && (
 						<a
 							href={project.sourceCode!}
 							target="_blank"
 							rel="noopener noreferrer"
 							class="btn-regular flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium"
-							style={hasVisitUrl ? "" : "flex: 1;"}
+							style={hasVisitUrl || hasReleaseUrl ? "" : "flex: 1;"}
 						>
 							<Icon name="mdi:github" class="text-base w-4 h-4" />
 							{!hasVisitUrl && "GitHub"}

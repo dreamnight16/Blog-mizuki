@@ -8,7 +8,6 @@ import { Icon } from "astro-icon/components";
 import { siteConfig } from "../config";
 import { UNCATEGORIZED } from "../constants/constants";
 import { projectsData } from "../data/projects";
-import { projectsSynced } from "../data/projects-synced";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 
@@ -16,18 +15,9 @@ if (!siteConfig.featurePages.projects) {
 	return Astro.redirect("/404/");
 }
 
-const existingUrls = new Set(
-	projectsData.map((p) => p.sourceCode).filter(Boolean)
-);
-const newSynced = projectsSynced.filter(
-	(p) => !existingUrls.has(p.sourceCode)
-);
+const allProjects = projectsData;
 
-const allProjects = [...projectsData, ...newSynced];
-
-const categories = [
-	...new Set(allProjects.map((project) => project.category)),
-];
+const categories = [...new Set(allProjects.map((project) => project.category))];
 
 const getCategoryText = (category: string) => {
 	switch (category) {
